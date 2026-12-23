@@ -1,0 +1,1 @@
+let k=s=>(s.split('\t')[1]||'').replace(/\d+/g,m=>{let t=m.replace(/^0+/,'');return('00'+t.length).slice(-3)+t}),a=require('fs').readFileSync(0,'utf8').split('\n');if(!a.at(-1))a.pop();process.stdout.write(a.sort((x,y)=>k(x)>k(y)||-(k(x)<k(y))).join('\n')+(a.length?'\n':''))
